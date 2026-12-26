@@ -55,6 +55,27 @@ python pyRoute13/simple_simulator.py
 python pyRoute13/full_simulator.py
 ```
 
+### Experiment with simulated AI agents
+
+Run `python3 pyRoute13/ai_workflow.py` to compare one developer agent with
+a developer and a tester working on the same feature. This example uses
+the existing timeline and fixed virtual durations. It makes no model calls
+and needs only Python.
+
+| Task | One agent | Two agents |
+|---|---|---|
+| Research codebase | 0–8 s | 0–8 s |
+| Design tests | 8–20 s | 0–12 s |
+| Implement feature | 20–40 s | 12–32 s |
+| Review changes | 40–45 s | 32–37 s |
+
+The tester starts immediately. At second 8 the developer finishes research
+and waits for the tester until second 12. Overlapping those first 8 seconds
+cuts elapsed time from 45 to 37 seconds. Both schedules use 45 agent-seconds
+of active work. The model assumes instant handoffs and equal task quality.
+
+Run the checks with `python3 -m unittest discover -s tests/integration_tests -p test_ai_workflow.py`.
+
 ### Development Commands
 
 This project uses [invoke](http://www.pyinvoke.org/) for task management:
