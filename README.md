@@ -186,3 +186,27 @@ This project is licensed under the same terms as the original Route13 project. S
 ## Acknowledgments
 
 This is a Python port of the original [Route13](https://github.com/MikeHopcroft/route13) project by Mike Hopcroft.
+### Predict and measure a live Q4 workflow
+
+From the repository root, run `python3 pyRoute13/q4_workflow.py` for an offline
+prediction. Add `--live` to also start two local Q4 workers concurrently.
+Live mode requires Bash with the `q4` alias configured, GNU `timeout` and
+a working model connection. Each invocation has a 300-second timeout.
+Workers receive read-only instructions and run with your local Q4 permissions.
+
+One worker derives the four finish times for the one-agent scenario above.
+The other does the same for the two-agent scenario. Both start at time zero.
+A verifier waits for both JSON answers and checks them against the simulator.
+Invalid JSON, failed commands and incorrect fixtures fail the run.
+
+The fixture values are virtual seconds inside the example. The outer clock
+measures how long the workers take to generate those fixtures, including
+startup. Offline mode uses canned answers and illustrative 8 s and 12 s
+estimates. To predict a second run using observed completion times in ms, try
+
+```bash
+python3 pyRoute13/q4_workflow.py --live --estimates-ms 8683 13612
+```
+
+Run the offline tests with
+`python3 -m unittest discover -s tests/integration_tests -p 'test_*workflow.py'`.
